@@ -1,0 +1,13 @@
+.su-card { max-width: 420px; margin: 0 auto; background: #fff; padding: 32px 28px; border-radius: 14px; box-shadow: 0 8px 30px rgba(0,0,0,0.1); text-align: left; }
+.su-card h2 { margin: 0 0 6px; font-size: 24px; }
+.su-sub { margin: 0 0 20px; color: #666; font-size: 14px; }
+.su-form { display: flex; flex-direction: column; gap: 6px; }
+.su-form label { font-size: 14px; font-weight: 600; margin-top: 8px; }
+.su-form input { width: 100%; box-sizing: border-box; padding: 11px 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; }
+.su-form input:focus { outline: none; border-color: #4f46e5; box-shadow: 0 0 0 3px rgba(79,70,229,0.15); }
+.su-password { position: relative; }
+.su-toggle { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #4f46e5; font-size: 13px; font-weight: 600; cursor: pointer; }
+.su-error { color: #dc2626; font-size: 14px; margin: 8px 0 0; }
+.su-success { color: #16a34a; font-size: 14px; margin: 8px 0 0; }
+.su-submit { margin-top: 16px; padding: 12px; border: none; border-radius: 8px; background: #4f46e5; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
+.su-submit:hover { background: #4338ca; }

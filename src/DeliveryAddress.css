@@ -1,0 +1,72 @@
+.delivery-container {
+  max-width: 450px;
+  width: calc(100% - 32px);
+  margin: 40px auto;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid #e6e7ec;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.delivery-container h2 {
+  text-align: center;
+  color: #222;
+  margin-bottom: 10px;
+}
+
+.delivery-container p {
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.delivery-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.delivery-container label {
+  color: #333;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.delivery-container input,
+.delivery-container textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.delivery-container input:focus,
+.delivery-container textarea:focus {
+  border-color: #6366f1;
+}
+
+.delivery-container textarea {
+  resize: vertical;
+}
+
+.delivery-container button {
+  margin-top: 10px;
+  padding: 13px;
+  background: #6366f1;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.delivery-container button:hover {
+  background: #4f46e5;
+}
