@@ -3,7 +3,7 @@
   width: calc(100% - 32px);
   margin: 40px auto;
   padding: 28px;
-  background: #ffffff;
+  background: #9e79b1;
   border: 1px solid #e6e7ec;
   border-radius: 14px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
@@ -58,7 +58,7 @@
 .delivery-container button {
   margin-top: 10px;
   padding: 13px;
-  background: #6366f1;
+  background: #c6c2cf00;
   color: #ffffff;
   border: none;
   border-radius: 8px;

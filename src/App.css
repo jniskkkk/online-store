@@ -18,7 +18,7 @@
 }
 
 .hero {
-  position: relative;
+  position: center;
 
   .base,
   .framework,

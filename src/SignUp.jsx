@@ -11,7 +11,7 @@ function SignUp() {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setSuccess(false);
     if (form.password.length < 8) {
@@ -23,8 +23,21 @@ function SignUp() {
       return;
     }
     setError("");
-    setSuccess(true);
-    setForm({ name: "", email: "", password: "", confirm: "" });
+
+    try {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/auth/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: form.name, email: form.email, password: form.password }),
+      });
+      const data = await res.json();
+      if (!res.ok) return setError(data.error);
+      localStorage.setItem("token", data.token);
+      setSuccess(true);
+      setForm({ name: "", email: "", password: "", confirm: "" });
+    } catch {
+      setError("Can't reach the server. Is it running?");
+    }
   };
 
   return (
