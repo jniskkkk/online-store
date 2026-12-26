@@ -110,7 +110,7 @@ body {
 }
  
 .navbar nav a:hover {
-  color: #6366f1;
+  color: #0d9488;
 }
  
 .cart-nav-button {
@@ -155,7 +155,7 @@ body {
   justify-content: center;
   text-align: center;
   padding: 60px 20px;
-  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+  background: linear-gradient(135deg, #0d9488 0%, #8b5cf6 50%, #ec4899 100%);
   color: #fff;
 }
  
@@ -245,12 +245,12 @@ body {
 }
 
 .category-card.active {
-  border-color: #6366f1;
+  border-color: #0d9488;
   background: #f0f0ff;
 }
 
 .category-card.active .category-label {
-  color: #6366f1;
+  color: #0d9488;
 }
  
 
@@ -318,7 +318,7 @@ body {
 }
  
 .product-card h4 {
-  color: #6366f1;
+  color: #0d9488;
   margin: 8px 0;
 }
  
@@ -327,14 +327,14 @@ body {
   padding: 10px;
   border: none;
   border-radius: 8px;
-  background: #6366f1;
+  background: #0d9488;
   color: #fff;
   cursor: pointer;
   font-weight: 600;
 }
  
 .product-card button:hover {
-  background: #4f46e5;
+  background: #0f766e;
 }
  
 .no-products {
@@ -380,14 +380,14 @@ body {
   padding: 10px;
   border: none;
   border-radius: 8px;
-  background: #6366f1;
+  background: #0d9488;
   color: #fff;
   font-weight: 600;
   cursor: pointer;
 }
  
 .signup-box button:hover {
-  background: #4f46e5;
+  background: #0f766e;
 }
  
 
@@ -480,14 +480,14 @@ body {
   padding: 12px;
   border: none;
   border-radius: 8px;
-  background: #6366f1;
+  background: #0d9488;
   color: #fff;
   font-weight: 700;
   cursor: pointer;
 }
  
 .checkout-button:hover {
-  background: #4f46e5;
+  background: #0f766e;
 }
  
 
