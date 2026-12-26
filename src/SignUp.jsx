@@ -1,11 +1,11 @@
 import { useState } from "react";
 import "./SignUp.css";
+import { apiFetch } from "./api";
 
-function SignUp() {
+function SignUp({ onAuth }) {
   const [form, setForm] = useState({ name: "", email: "", password: "", confirm: "" });
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
-  const [success, setSuccess] = useState(false);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -13,7 +13,6 @@ function SignUp() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setSuccess(false);
     if (form.password.length < 8) {
       setError("Password must be at least 8 characters.");
       return;
@@ -25,18 +24,12 @@ function SignUp() {
     setError("");
 
     try {
-      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/auth/register`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: form.name, email: form.email, password: form.password }),
+      const data = await apiFetch("/api/auth/register", {
+        body: { name: form.name, email: form.email, password: form.password },
       });
-      const data = await res.json();
-      if (!res.ok) return setError(data.error);
-      localStorage.setItem("token", data.token);
-      setSuccess(true);
-      setForm({ name: "", email: "", password: "", confirm: "" });
-    } catch {
-      setError("Can't reach the server. Is it running?");
+      onAuth(data);
+    } catch (err) {
+      setError(err.message);
     }
   };
 
@@ -63,7 +56,6 @@ function SignUp() {
         <input id="confirm" name="confirm" type={showPassword ? "text" : "password"} placeholder="Re-enter your password" value={form.confirm} onChange={handleChange} required />
 
         {error && <p className="su-error">{error}</p>}
-        {success && <p className="su-success">Account created successfully!</p>}
 
         <button type="submit" className="su-submit">Sign Up</button>
       </form>

@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
@@ -120,7 +120,7 @@ describe("Cart", () => {
     expect(total()).toHaveTextContent("$5.00");
   });
 
-  it("clears the cart after checkout", async () => {
+  it("asks a visitor to log in before checkout and keeps the cart", async () => {
     const user = userEvent.setup();
     localStorage.setItem(
       "cart",
@@ -131,8 +131,66 @@ describe("Cart", () => {
     await user.click(document.querySelector(".cart-nav-button"));
     await user.click(screen.getByText("Checkout"));
 
-    expect(window.alert).toHaveBeenCalled();
-    expect(JSON.parse(localStorage.getItem("cart"))).toEqual([]);
+    expect(window.alert).toHaveBeenCalledWith(
+      "Please log in to place your order."
+    );
+    expect(JSON.parse(localStorage.getItem("cart"))).toHaveLength(1);
+  });
+
+  it("sends the order when logged in, then clears the cart", async () => {
+    const user = userEvent.setup();
+    localStorage.setItem("token", "test-token");
+    localStorage.setItem("user", JSON.stringify({ name: "A", email: "a@x.com" }));
+    localStorage.setItem(
+      "address",
+      JSON.stringify({ name: "A", phone: "1", city: "C", fullAddress: "Street" })
+    );
+    localStorage.setItem(
+      "cart",
+      JSON.stringify([{ id: 1, name: "Item A", price: 10, quantity: 2 }])
+    );
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockImplementation(async (url) =>
+      new Response(
+        JSON.stringify(String(url).endsWith("/api/orders") ? { id: 7, total: 110 } : [])
+      )
+    );
+    render(<App />);
+
+    await user.click(document.querySelector(".cart-nav-button"));
+    await user.click(screen.getByText("Checkout"));
+
+    const [, options] = fetchMock.mock.calls.find(([url]) =>
+      String(url).endsWith("/api/orders")
+    );
+    expect(options.headers.Authorization).toBe("Bearer test-token");
+    expect(JSON.parse(options.body).items).toEqual([{ id: 1, quantity: 2 }]);
+    await waitFor(() =>
+      expect(JSON.parse(localStorage.getItem("cart"))).toEqual([])
+    );
+    fetchMock.mockRestore();
+  });
+});
+
+describe("Login", () => {
+  it("logs in and shows the user's name", async () => {
+    const user = userEvent.setup();
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockImplementation(async (url) =>
+      new Response(
+        JSON.stringify(
+          String(url).endsWith("/api/auth/login")
+            ? { token: "t", user: { name: "Jen", email: "j@x.com" } }
+            : []
+        )
+      )
+    );
+    render(<App />);
+
+    await user.type(screen.getByLabelText("Email"), "j@x.com");
+    await user.type(screen.getByLabelText("Password"), "password123");
+    await user.click(screen.getByRole("button", { name: "Log In" }));
+
+    expect(await screen.findByText("Hi, Jen")).toBeInTheDocument();
+    fetchMock.mockRestore();
   });
 });
 

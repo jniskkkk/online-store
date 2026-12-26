@@ -3,12 +3,15 @@ import "./index.css";
 import DeliveryAddress from "./DeliveryAddress";
 import ProductDetails from "./ProductDetails";
 import SignUp from "./SignUp";
+import Login from "./Login";
+import { API_URL, apiFetch } from "./api";
 
 const CART_ICON = "\u{1F6D2}";
 const HEART_ON = "\u2764\uFE0F";
 const HEART_OFF = "\u{1F90D}";
 
-const products = [
+// Shown until the backend answers (a free server can take a minute to wake)
+const starterProducts = [
   {
     id: 1,
     name: "SHUFFLE BACKPACK",
@@ -128,6 +131,46 @@ const categoryList = [
 ];
 
 function App() {
+  const [products, setProducts] = useState(starterProducts);
+
+  useEffect(() => {
+    if (!API_URL) return;
+    apiFetch("/api/products")
+      .then((list) => {
+        if (Array.isArray(list) && list.length > 0) setProducts(list);
+      })
+      .catch(() => {});
+  }, []);
+
+  const [user, setUser] = useState(() => {
+    try {
+      return localStorage.getItem("token")
+        ? JSON.parse(localStorage.getItem("user"))
+        : null;
+    } catch {
+      return null;
+    }
+  });
+  const [authMode, setAuthMode] = useState("login");
+  const [ordering, setOrdering] = useState(false);
+
+  const logIn = ({ token, user }) => {
+    localStorage.setItem("token", token);
+    localStorage.setItem("user", JSON.stringify(user));
+    setUser(user);
+  };
+
+  const logOut = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    setUser(null);
+  };
+
+  const goTo = (id) => {
+    setCartOpen(false);
+    document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+  };
+
   const [cart, setCart] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem("cart")) || [];
@@ -225,16 +268,52 @@ function App() {
     0
   );
 
-  const checkout = () => {
+  const checkout = async () => {
     if (cart.length === 0) {
       alert("Your cart is empty.");
       return;
     }
 
-    alert("Order placed successfully!\n\nTotal: $" + cartTotal.toFixed(2));
+    if (!user) {
+      alert("Please log in to place your order.");
+      goTo("signup");
+      return;
+    }
 
-    setCart([]);
-    setCartOpen(false);
+    let delivery;
+    try {
+      delivery = JSON.parse(localStorage.getItem("address"));
+    } catch {
+      delivery = null;
+    }
+    if (!delivery) {
+      alert("Please save your delivery address first.");
+      goTo("delivery");
+      return;
+    }
+
+    setOrdering(true);
+    try {
+      const order = await apiFetch("/api/orders", {
+        token: localStorage.getItem("token"),
+        body: {
+          items: cart.map(({ id, quantity }) => ({ id, quantity })),
+          phone: delivery.phone,
+          city: delivery.city,
+          address: delivery.name + ", " + delivery.fullAddress,
+        },
+      });
+      alert(
+        "Order #" + order.id + " placed!\n\nTotal: $" + order.total.toFixed(2)
+      );
+      setCart([]);
+      setCartOpen(false);
+    } catch (error) {
+      if (error.status === 401) logOut();
+      alert(error.message);
+    } finally {
+      setOrdering(false);
+    }
   };
 
   return (
@@ -259,7 +338,7 @@ function App() {
           <a href="#home">Home</a>
           <a href="#products">Products</a>
           <a href="#categories">Categories</a>
-          <a href="#signup">Sign Up</a>
+          <a href="#signup">{user ? "Account" : "Log In"}</a>
           <a href="#delivery">Delivery Address</a>
 
           <button
@@ -384,7 +463,34 @@ function App() {
 
       {/* SIGNUP */}
       <section id="signup" className="signup-section">
-        <SignUp />
+        {user ? (
+          <div className="su-card">
+            <h2>Hi, {user.name}</h2>
+            <p className="su-sub">You are logged in as {user.email}.</p>
+            <button type="button" className="su-submit" onClick={logOut}>
+              Log out
+            </button>
+          </div>
+        ) : (
+          <>
+            {authMode === "login" ? (
+              <Login onAuth={logIn} />
+            ) : (
+              <SignUp onAuth={logIn} />
+            )}
+            <button
+              type="button"
+              className="su-switch"
+              onClick={() =>
+                setAuthMode(authMode === "login" ? "signup" : "login")
+              }
+            >
+              {authMode === "login"
+                ? "New here? Create an account"
+                : "Already have an account? Log in"}
+            </button>
+          </>
+        )}
       </section>
 
       {/* DELIVERY */}
@@ -462,8 +568,9 @@ function App() {
                   type="button"
                   className="checkout-button"
                   onClick={checkout}
+                  disabled={ordering}
                 >
-                  Checkout
+                  {ordering ? "Placing order..." : "Checkout"}
                 </button>
               </>
             )}

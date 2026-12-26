@@ -2,11 +2,13 @@ import { useState } from "react";
 import "./DeliveryAddress.css";
 
 function DeliveryAddress() {
-  const [address, setAddress] = useState({
-    name: "",
-    phone: "",
-    city: "",
-    fullAddress: "",
+  const [address, setAddress] = useState(() => {
+    const empty = { name: "", phone: "", city: "", fullAddress: "" };
+    try {
+      return JSON.parse(localStorage.getItem("address")) || empty;
+    } catch {
+      return empty;
+    }
   });
 
   const handleChange = (event) => {
@@ -20,10 +22,10 @@ function DeliveryAddress() {
 
   const handleSubmit = (event) => {
     event.preventDefault();
+    localStorage.setItem("address", JSON.stringify(address));
 
     alert("Delivery address saved successfully!");
 
-    console.log("Customer Delivery Address:", address);
   };
 
   return (

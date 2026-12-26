@@ -9,7 +9,7 @@ function ProductDetails({ product, onClose, onAddToCart }) {
         <button className="details-close" onClick={onClose} aria-label="Close">✕</button>
         <img src={product.image} alt={product.name} />
         <h2>{product.name}</h2>
-        <h3>Rs. {product.price}</h3>
+        <h3>${product.price}</h3>
         <p>{product.description || "No description available."}</p>
         <button
           className="details-add"
