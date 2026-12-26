@@ -508,3 +508,15 @@ footer {
 .navbar nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 .like-btn, .cart-nav-button { transition: transform 0.2s ease; }
 .like-btn:hover, .cart-nav-button:hover { transform: scale(1.1); }
+
+/* visual effects */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes slideIn { from { transform: translateX(100%); } }
+@keyframes pop { from { opacity: 0; transform: scale(0.9); } }
+@keyframes flow { 50% { background-position: 100% 50%; } }
+.hero { background-size: 200% 200%; animation: flow 8s ease infinite; }
+.hero-content { animation: rise 0.8s ease backwards; }
+.product-card { animation: rise 0.6s ease backwards; }
+.cart-box { animation: slideIn 0.3s ease; }
+.details-box { animation: pop 0.25s ease; }
+@media (prefers-reduced-motion: reduce) { .hero, .hero-content, .product-card, .cart-box, .details-box { animation: none; } }
