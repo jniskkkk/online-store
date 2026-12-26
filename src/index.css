@@ -520,3 +520,8 @@ footer {
 .cart-box { animation: slideIn 0.3s ease; }
 .details-box { animation: pop 0.25s ease; }
 @media (prefers-reduced-motion: reduce) { .hero, .hero-content, .product-card, .cart-box, .details-box { animation: none; } }
+
+/* click effects */
+button { transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease; }
+button:hover { filter: brightness(1.1); box-shadow: 0 4px 14px rgba(99, 102, 241, 0.45); }
+button:active { transform: scale(0.92) !important; }
