@@ -500,3 +500,11 @@ footer {
   font-size: 0.85rem;
 }
  
+/* extra hover effects */
+.product-card img { transition: transform 0.3s ease; }
+.product-card:hover img { transform: scale(1.04); }
+.product-card button, .checkout-button, .su-submit { transition: transform 0.2s ease, background 0.2s ease; }
+.product-card button:hover, .checkout-button:hover, .su-submit:hover { transform: translateY(-2px); }
+.navbar nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.like-btn, .cart-nav-button { transition: transform 0.2s ease; }
+.like-btn:hover, .cart-nav-button:hover { transform: scale(1.1); }
