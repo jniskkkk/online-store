@@ -48,7 +48,7 @@
 
 .delivery-container input:focus,
 .delivery-container textarea:focus {
-  border-color: #0d9488;
+  border-color: #6366f1;
 }
 
 .delivery-container textarea {
@@ -68,5 +68,5 @@
 }
 
 .delivery-container button:hover {
-  background: #0f766e;
+  background: #4f46e5;
 }
